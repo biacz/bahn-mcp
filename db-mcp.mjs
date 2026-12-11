@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * openclaw-bahn-mcp - Bahn-Auskunft als MCP-Server (stdio), ohne Abhaengigkeiten.
+ * bahn-mcp - Bahn-Auskunft als MCP-Server (stdio), ohne Abhaengigkeiten.
  *
  * Datenquelle: Transitous (https://transitous.org), eine community-betriebene,
  * offene OePNV-Auskunft auf Basis von MOTIS 2. Fuer Deutschland stammen
@@ -20,8 +20,8 @@
  */
 
 const VERSION = "2.1.0";
-const REPO = "https://github.com/biacz/openclaw-bahn-mcp";
-const USER_AGENT = `openclaw-bahn-mcp/${VERSION} (+${REPO})`;
+const REPO = "https://github.com/biacz/bahn-mcp";
+const USER_AGENT = `bahn-mcp/${VERSION} (+${REPO})`;
 const API = (process.env.TRANSITOUS_URL || "https://api.transitous.org").replace(/\/+$/, "");
 const TIMEOUT_MS = 20000;
 const TZ = "Europe/Berlin";

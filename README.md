@@ -1,8 +1,8 @@
-# openclaw-bahn-mcp
+# bahn-mcp
 
 Kleiner MCP-Server (stdio, ohne Abhängigkeiten) für Zugauskünfte in Deutschland:
 Verbindungen, Abfahrtstafeln und Zugverläufe mit Echtzeit, Gleisen und Ausfällen.
-Gebaut für einen privaten [OpenClaw](https://github.com/openclaw/openclaw)-Familienassistenten.
+Gebaut für einen privaten Familienassistenten.
 
 ## Datenquelle
 
@@ -15,7 +15,7 @@ Für Deutschland stammen Fahrplan und Echtzeit aus den offenen DELFI-Daten (GTFS
 - Nutzungsregeln der API: <https://transitous.org/api/>
 
 Jede Anfrage geht frisch an die API (kein Cache). Jede Anfrage sendet den User-Agent
-`openclaw-bahn-mcp/<version> (+https://github.com/biacz/openclaw-bahn-mcp)`.
+`bahn-mcp/<version> (+https://github.com/biacz/bahn-mcp)`.
 Die Antworten weisen das Modell an, die Quelle `transitous.org/sources` zu nennen.
 
 ## Tools
@@ -39,10 +39,10 @@ node db-mcp.mjs --test "Köln Hbf" "Bonn Hbf"     # Verbindungen testen
 node db-mcp.mjs --abfahrten "Frankfurt (Main) Hbf"       # Abfahrtstafel testen
 ```
 
-OpenClaw (`openclaw.json`):
+Eintrag in einem MCP-Client (z. B. `.mcp.json`):
 
 ```json
-"mcp": { "servers": { "db": { "command": "node", "args": ["/opt/mcp/db/db-mcp.mjs"], "requestTimeoutMs": 30000 } } }
+{ "mcpServers": { "db": { "command": "node", "args": ["/opt/mcp/db/db-mcp.mjs"] } } }
 ```
 
 Optional: `TRANSITOUS_URL` setzt eine andere MOTIS-Instanz.
